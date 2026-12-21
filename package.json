@@ -1,0 +1,3 @@
+{"name":"overtime-possum","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start"},
+"dependencies":{"next":"^15","react":"^19","react-dom":"^19","@supabase/supabase-js":"^2","@solana/web3.js":"^1","framer-motion":"^12"},
+"devDependencies":{"typescript":"^5","@types/react":"^19","@types/node":"^22"}}
