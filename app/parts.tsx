@@ -25,5 +25,7 @@ export function Market({ ca, dex }) {
   if (!ca) return <p>Live market data appears here after launch.</p>;
   const usd = v => v == null ? 'n/a' : '$' + Number(v).toLocaleString();
   return <>{p ? <p>{p.baseToken.symbol}/{p.quoteToken.symbol} | Price ${p.priceUsd} | Market cap {usd(p.marketCap)} | Liquidity {usd(p.liquidity?.usd)} | 24h volume {usd(p.volume?.h24)} | 24h change {p.priceChange?.h24 ?? 'n/a'}%</p> : <p>{msg}</p>}
-    {dex?.startsWith('https://dexscreener.com/') && <iframe title="DexScreener chart" height={450} src={dex.split('?')[0]+'?embed=1&theme=dark'}/>}</>;
+    {(p || dex) && <iframe title="DexScreener chart" height={520} loading="lazy" src={(p ? `https://dexscreener.com/${p.chainId}/${p.pairAddress}` : dex.split('?')[0]) + '?embed=1&theme=dark&trades=0&info=0'}/>}
+    {p && <p><a className="btn" href={p.url} target="_blank" rel="noreferrer">Open on DexScreener</a></p>}
+    </>;
 }
